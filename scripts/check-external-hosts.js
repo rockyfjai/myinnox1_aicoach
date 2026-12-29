@@ -11,6 +11,9 @@ const ALLOWED_HOSTS = new Set([
   "power.renhesports.com",    // upstream API (via the proxy) and its media
   "myinnox1.carralabs.app",   // production site
   "buymeacoffee.com",         // tip link
+  "generativelanguage.googleapis.com", // Gemini API endpoint for AI Coach Auto-Pipeline
+  "homeassistant.local",      // placeholder webhook URL in UI
+  "192.168.1.100",            // placeholder local LLM URL in UI
   "0.0.0.0", "localhost", "127.0.0.1",
 ]);
 const FORBIDDEN_APIS = [
