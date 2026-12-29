@@ -1,10 +1,10 @@
-# 敏感設定與環境變數
+
 .env
 *.key
 config.json
 secrets.*
 
-# 個人訓練數據與 Log
+
 data/
 telemetry/
 *.csv
@@ -13,7 +13,7 @@ telemetry/
 *.db
 *.sqlite*
 
-# Python / 暫存
+
 __pycache__/
 *.pyc
 .venv/
