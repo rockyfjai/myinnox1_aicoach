@@ -1022,6 +1022,13 @@ input:-webkit-autofill:focus { -webkit-text-fill-color: var(--text); box-shadow:
 }
 .tip-link:hover { background: var(--surface-2); border-color: var(--border-hover); }
 .tip-link[hidden], .tip-card[hidden] { display: none; }
+.fork-tip-link {
+  display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px;
+  border: 1px solid var(--input-border); border-radius: 8px;
+  background: var(--surface); color: var(--text); text-decoration: none; font-weight: 600;
+}
+.fork-tip-link:hover { background: var(--surface-2); border-color: var(--border-hover); }
+.fork-tip-link-quiet { min-height: 32px; font-size: 13px; font-weight: 500; color: var(--muted); }
 .tip-row { margin: 16px 0 0; text-align: center; }
 .tip-link-quiet { min-height: 32px; font-size: 13px; font-weight: 500; color: var(--muted); }
 .footer-tip { margin: 0 0 24px; }

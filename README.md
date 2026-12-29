@@ -52,3 +52,8 @@ server.py ──▶ Static UI + API proxy + clean_training_log.jsonl + data/conf
    ▼ (on ADB disconnect / manual trigger)
 autopilot.py ──▶ History alignment + VBT Prompt ──▶ Gemini / Local Ollama ──▶ Atomic Cloud Plan Update + HA Webhook
 ```
+
+## Support & Credits
+
+- **Upstream Author (`dalocar/myinnox1`):** [Buy Me a Coffee — dalocar](https://buymeacoffee.com/dalocar)
+- **AI Coach & Closed-Loop Telemetry Fork:** [Support this AI Coach fork ☕](https://buymeacoffee.com/star910525z)
