@@ -1,0 +1,740 @@
+/* Telemetry UI & Header ADB Status Pill (Dark Teal Design System) */
+
+.adb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #131C2A;
+  border: 1px solid #1E2D3D;
+  color: #F8FAFC;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.adb-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #64748B;
+  flex-shrink: 0;
+}
+
+.adb-pill.is-live {
+  border-color: rgba(29, 233, 182, 0.45);
+}
+
+.adb-pill.is-live .adb-dot {
+  background: #1DE9B6;
+  box-shadow: 0 0 8px rgba(29, 233, 182, 0.75);
+  animation: adbPulse 1.8s ease-in-out infinite;
+}
+
+.adb-pill-rest {
+  padding-left: 8px;
+  border-left: 1px solid #1E2D3D;
+  color: #FBBF24;
+  font-weight: 700;
+}
+
+@keyframes adbPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.85); }
+}
+
+/* Telemetry Page Container */
+.tel-root {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  font-variant-numeric: tabular-nums;
+}
+
+.tel-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: #131C2A;
+  border: 1px solid #1E2D3D;
+  border-radius: 12px;
+  padding: 12px 16px;
+}
+
+.tel-select-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1 1 280px;
+  min-width: 0;
+}
+
+.tel-select-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #8B9BB4;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.tel-select {
+  flex: 1;
+  min-width: 0;
+  background: #0B111A;
+  color: #F8FAFC;
+  border: 1px solid #1E2D3D;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.tel-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.tel-ghost-btn {
+  background: transparent;
+  color: #1DE9B6;
+  border: 1px solid rgba(29, 233, 182, 0.35);
+  border-radius: 8px;
+  padding: 7px 13px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.tel-ghost-btn:hover:not(:disabled) {
+  background: rgba(29, 233, 182, 0.12);
+  border-color: #1DE9B6;
+}
+
+.tel-ghost-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.tel-primary-btn {
+  background: #1DE9B6;
+  color: #0B111A;
+  border: 1px solid #1DE9B6;
+  border-radius: 8px;
+  padding: 7px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+
+.tel-primary-btn:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+.tel-primary-btn.is-approved {
+  background: rgba(29, 233, 182, 0.14);
+  color: #1DE9B6;
+  border-color: rgba(29, 233, 182, 0.55);
+}
+
+.tel-conf-badge {
+  border-radius: 999px;
+  padding: 2px 9px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.tel-conf-badge.is-high {
+  background: rgba(29, 233, 182, 0.14);
+  color: #1DE9B6;
+  border: 1px solid rgba(29, 233, 182, 0.35);
+}
+
+.tel-conf-badge.is-review {
+  background: rgba(245, 158, 11, 0.12);
+  color: #FBBF24;
+  border: 1px solid rgba(245, 158, 11, 0.35);
+}
+
+.tel-conf-badge.is-mismatch {
+  background: rgba(249, 115, 22, 0.14);
+  color: #FB923C;
+  border: 1px solid rgba(249, 115, 22, 0.4);
+}
+
+.tel-conf-badge.is-noise {
+  background: rgba(148, 163, 184, 0.12);
+  color: #94A3B8;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+}
+
+.tel-set-card.is-ignored {
+  opacity: 0.55;
+  border-style: dashed;
+}
+
+.tel-map-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 0 16px 10px;
+}
+
+.tel-map-select {
+  flex: 1 1 200px;
+  min-width: 0;
+  background: #0B111A;
+  color: #F8FAFC;
+  border: 1px solid #1E2D3D;
+  border-radius: 7px;
+  padding: 5px 9px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.tel-map-weight {
+  width: 60px;
+  background: transparent;
+  color: #F8FAFC;
+  border: none;
+  padding: 5px 4px 5px 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-align: right;
+  outline: none;
+}
+
+.tel-weight-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  background: #0B111A;
+  border: 1px solid #1E2D3D;
+  border-radius: 7px;
+  padding-right: 8px;
+  color: #8B9BB4;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.tel-uni-badge {
+  border-radius: 999px;
+  padding: 2px 9px;
+  font-size: 11px;
+  font-weight: 700;
+  background: rgba(56, 189, 248, 0.14);
+  color: #38BDF8;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+}
+
+.tel-pause-badge {
+  border-radius: 999px;
+  padding: 2px 9px;
+  font-size: 11px;
+  font-weight: 700;
+  background: rgba(245, 158, 11, 0.12);
+  color: #FBBF24;
+  border: 1px solid rgba(245, 158, 11, 0.35);
+}
+
+/* Hero Overview Card */
+.tel-hero {
+  background: linear-gradient(180deg, #113D3A 0%, #0E232A 100%);
+  border: 1px solid #1E2D3D;
+  border-radius: 12px;
+  padding: 22px 20px 18px;
+  text-align: center;
+  color: #F8FAFC;
+}
+
+.tel-hero-eyebrow {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #8B9BB4;
+  margin-bottom: 6px;
+}
+
+.tel-hero-main {
+  font-size: clamp(24px, 3.6vw, 34px);
+  font-weight: 800;
+  color: #1DE9B6;
+  letter-spacing: -0.02em;
+  margin-bottom: 18px;
+}
+
+.tel-hero-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid #1E2D3D;
+  padding-top: 14px;
+}
+
+.tel-hero-stat {
+  padding: 0 12px;
+  border-right: 1px solid #1E2D3D;
+}
+
+.tel-hero-stat:last-child {
+  border-right: none;
+}
+
+.tel-hero-stat-label {
+  font-size: 12px;
+  color: #8B9BB4;
+  margin-bottom: 4px;
+}
+
+.tel-hero-stat-val {
+  font-size: 18px;
+  font-weight: 700;
+  color: #F8FAFC;
+}
+
+/* Timeline & Rest Dividers */
+.tel-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tel-rest-divider {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 2px 0;
+}
+
+.tel-rest-divider::before {
+  content: "";
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  top: 50%;
+  border-top: 1px dashed #1E2D3D;
+  z-index: 0;
+}
+
+.tel-rest-pill {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  background: rgba(245, 158, 11, 0.10);
+  color: #FBBF24;
+  border: 1px solid rgba(245, 158, 11, 0.30);
+}
+
+.tel-rest-pill.is-short {
+  background: rgba(29, 233, 182, 0.12);
+  color: #1DE9B6;
+  border-color: rgba(29, 233, 182, 0.30);
+}
+
+.tel-rest-pill.is-long {
+  background: rgba(248, 113, 113, 0.12);
+  color: #F87171;
+  border-color: rgba(248, 113, 113, 0.35);
+}
+
+/* Set Card */
+.tel-set-card {
+  background: #131C2A;
+  border: 1px solid #1E2D3D;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: border-color 0.15s;
+}
+
+.tel-set-card:hover {
+  border-color: rgba(29, 233, 182, 0.4);
+}
+
+.tel-set-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px 10px;
+  cursor: pointer;
+}
+
+.tel-set-head-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.tel-set-badge {
+  background: rgba(29, 233, 182, 0.12);
+  color: #1DE9B6;
+  border: 1px solid rgba(29, 233, 182, 0.35);
+  border-radius: 6px;
+  padding: 3px 8px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.tel-set-time {
+  color: #F8FAFC;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.tel-tut-badge {
+  background: rgba(29, 233, 182, 0.12);
+  color: #1DE9B6;
+  border-radius: 999px;
+  padding: 3px 9px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.tel-set-head-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.tel-reps-pill {
+  color: #F8FAFC;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.tel-del-btn {
+  background: transparent;
+  border: 1px solid transparent;
+  color: #8B9BB4;
+  border-radius: 6px;
+  padding: 4px 6px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tel-del-btn:hover {
+  color: #F87171;
+  border-color: rgba(248, 113, 113, 0.35);
+  background: rgba(248, 113, 113, 0.1);
+}
+
+.tel-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  padding: 0 16px 14px;
+  cursor: pointer;
+}
+
+.tel-metric {
+  background: #0B111A;
+  border: 1px solid #1E2D3D;
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+
+.tel-metric-label {
+  font-size: 11px;
+  color: #8B9BB4;
+  margin-bottom: 3px;
+}
+
+.tel-metric-val {
+  font-size: 14px;
+  font-weight: 700;
+  color: #F8FAFC;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.tel-metric-val.is-vel {
+  color: #38BDF8;
+}
+
+.tel-metric-val.is-warn {
+  color: #F87171;
+}
+
+.tel-metric-val.is-ok {
+  color: #1DE9B6;
+}
+
+.tel-imbalance-tag {
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: rgba(245, 158, 11, 0.14);
+  color: #FBBF24;
+}
+
+/* Expandable Dual-Axis Waveform Drawer */
+.tel-chart-drawer {
+  border-top: 1px solid #1E2D3D;
+  background: #0B111A;
+  padding: 14px 16px 16px;
+}
+
+.tel-chart-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.tel-chart-legend {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 12px;
+  color: #8B9BB4;
+}
+
+.tel-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tel-legend-swatch {
+  width: 16px;
+  height: 2px;
+  display: inline-block;
+}
+
+.tel-legend-swatch.pos {
+  background: #1DE9B6;
+}
+
+.tel-legend-swatch.vel {
+  border-top: 2px dashed #38BDF8;
+}
+
+.tel-canvas-wrap {
+  position: relative;
+  width: 100%;
+  height: 240px;
+}
+
+.tel-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.tel-trim-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  background: rgba(245, 158, 11, 0.16);
+  color: #FBBF24;
+  border: 1px solid rgba(245, 158, 11, 0.35);
+}
+
+.tel-trim-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #131C2A;
+  border: 1px solid #1E2D3D;
+}
+
+.tel-trim-fields {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  flex: 1 1 360px;
+}
+
+.tel-trim-field {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: #CBD5E1;
+}
+
+.tel-trim-range {
+  width: 120px;
+  accent-color: #F59E0B;
+}
+
+.tel-trim-num {
+  width: 66px;
+  padding: 4px 6px;
+  border-radius: 6px;
+  border: 1px solid #334155;
+  background: #0B111A;
+  color: #F8FAFC;
+  font-size: 12px;
+}
+
+.tel-trim-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tel-trim-btn {
+  padding: 6px 12px;
+  font-size: 12px;
+}
+
+.tel-reps-editor {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: #0F172A;
+  border: 1px solid #334155;
+}
+
+.tel-reps-input {
+  width: 46px;
+  padding: 2px 4px;
+  border-radius: 4px;
+  border: 1px solid #334155;
+  background: #0B111A;
+  color: #F8FAFC;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.tel-reps-unit {
+  font-size: 11px;
+  color: #94A3B8;
+}
+
+.tel-reps-save-btn,
+.tel-reps-reset-btn {
+  padding: 2px 8px;
+  font-size: 11px;
+  border-radius: 999px;
+}
+
+.tel-reps-diff-hint {
+  font-size: 11px;
+  font-weight: 600;
+  color: #FBBF24;
+}
+
+.tel-sync-reps-btn {
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  background: rgba(56, 189, 248, 0.16);
+  color: #38BDF8;
+  border: 1px solid rgba(56, 189, 248, 0.4);
+}
+
+.tel-sync-reps-btn:hover {
+  background: rgba(56, 189, 248, 0.28);
+}
+
+.tel-empty {
+  background: #131C2A;
+  border: 1px solid #1E2D3D;
+  border-radius: 12px;
+  padding: 36px 20px;
+  text-align: center;
+  color: #8B9BB4;
+}
+
+@media (max-width: 720px) {
+  .tel-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .tel-hero-stat {
+    border-right: none;
+    border-bottom: 1px solid #1E2D3D;
+    padding: 0 0 10px;
+  }
+  .tel-hero-stat:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+  .tel-metrics-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Optional Local LLM Panel in AI Coach */
+.ai-llm-panel {
+  margin-top: 12px;
+  border: 1px solid var(--border, #1E2D3D);
+  border-radius: 10px;
+  padding: 10px 14px;
+  background: rgba(11, 17, 26, 0.45);
+}
+
+.ai-llm-panel > summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--accent, #1DE9B6);
+}
+
+.ai-llm-fields {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 10px;
+  margin: 10px 0;
+}
+
+.ai-llm-fields label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--muted, #8B9BB4);
+}
+
+.ai-llm-fields input {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+@media (max-width: 640px) {
+  .ai-llm-fields {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,11 @@
+services:
+  innodigym-editor:
+    build: .
+    ports:
+      - "8787:8787"
+    environment:
+      - TZ=America/Toronto
+    volumes:
+      - ./data:/app/data
+      - /etc/localtime:/etc/localtime:ro
+    restart: unless-stopped
